@@ -55,6 +55,7 @@ class hsd_peak_finder():
             else:
                 self.peak_exist = True
         except Exception as err:
+            print('hsd peak finder exception:', err)
             self.peak_exist = False
 
         if not self.peak_exist:
@@ -94,8 +95,8 @@ class hsd_peak_finder():
                 if self.requested['hpks'][key_pks]: hpks_all = np.empty((0,), dtype=float)
                 for j, (start, amp) in enumerate(zip(starts, amps)):                    
                     if fex_status>0:
-                        #print('FEX wrapped, unwrapping it now.')
-                        amp = np.unwrap(amp, period=32768)
+                        print('FEX saturated')
+                    #     amp = np.unwrap(amp, period=32768)
                     amp = amp.astype('float')
                     ts = (start + np.arange(len(amp)))*0.1682692307692308
                     
@@ -137,19 +138,34 @@ class hsd_peak_finder():
         self.tpks_dict = {}
         self.len_tpks_dict = {}   
         for k in self.data_dict.keys(): self.data_dict[k] = {}
+
+        self.num_None = 0
+        
         for k1 in self.params['keys'].keys():
-            wfs = det[k1].raw.waveforms(evt)      
+            wfs = det[k1].raw.waveforms(evt)    
+            padded = det[k1].raw.padded(evt) 
+
+            if wfs is None:
+                #print(k1+' FEX is empty!!!')
+                self.num_None += 1
+                continue
+                            
             for i, k2 in enumerate(wfs.keys()):
                 key_pks = self.mapping[k1+str(k2)]
                 if self.ts_wf is None:
                    self.ts_wf =  wfs[k2]['times']*1e9   
 
-                if self.requested['wf'][key_pks]:
-                    self.data_dict['wf_'+self.det_id].update({key_pks: wfs[k2][0].astype(float)})
 
-                tpks_all = self.finder[key_pks](wfs[k2][0].astype(float), self.ts_wf)
-            
-                
+                if self.requested['pdd'][key_pks]:         
+                    if padded is not None: 
+                        self.data_dict['pdd_'+self.det_id].update({key_pks: padded[k2][0].astype(float)})    
+
+                if self.requested['wf'][key_pks]:
+                    if wfs is not None: 
+                        self.data_dict['wf_'+self.det_id].update({key_pks: wfs[k2][0].astype(float)}) 
+                        
+
+                tpks_all = self.finder[key_pks](wfs[k2][0].astype(float), self.ts_wf)                     
                 self.tpks_dict[key_pks] = tpks_all
                 self.len_tpks_dict[key_pks] = np.array([len(tpks_all)])   
                 
@@ -158,6 +174,10 @@ class hsd_peak_finder():
 
                 if self.requested['len_tpks'][key_pks]:
                     self.data_dict['len_tpks_'+self.det_id].update({key_pks: self.len_tpks_dict[key_pks]})
+
+                if self.requested['hpks'][key_pks]:
+                    hpks_all = self.finder[key_pks].get_heights(wfs[k2][0].astype(float), self.ts_wf, tpks_all) 
+                    self.data_dict['hpks_'+self.det_id].update({key_pks: hpks_all})                    
 
 
 
