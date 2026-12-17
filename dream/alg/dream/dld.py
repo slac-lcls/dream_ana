@@ -35,7 +35,7 @@ class dld_reconstructor:
         setting_names = ['pos_offset_x', 'pos_offset_y', 'tsum_hw_u', 'tsum_hw_v', 'tsum_hw_w', 'f_u', 'f_v', 'f_w', 'w_offset', 'runtime_u', 'runtime_v', 'runtime_w', 'rMCP', 'dtime_dld', 'dtime_mcp', 'mth_max']
         settings = [self.params['hr'][setting_name] for setting_name in setting_names]
         self.RHF = PyASort()
-        s_corr, p_corr = 1, 1
+        s_corr, p_corr = 0, 0
         _ = self.RHF.init_sorter(config_dir_run, self.det_id, 0, 1, s_corr, p_corr, *settings)
     
 
