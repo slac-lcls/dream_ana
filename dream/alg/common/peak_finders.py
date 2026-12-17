@@ -97,7 +97,7 @@ class hsd_peak_finder():
                     amp = amp.astype('float')
                     if fex_status>0:
                         print('FEX saturated')
-                    #     amp = np.unwrap(amp, period=32768)                    
+                        amp = np.unwrap(amp, period=32768)                    
                     ts = (start + np.arange(len(amp)))*0.1682692307692308
                     
                     tpks = self.finder[key_pks](amp, ts)   
