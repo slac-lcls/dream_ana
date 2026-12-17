@@ -93,11 +93,11 @@ class hsd_peak_finder():
                 amps = peaks[k2][0][1]
                 tpks_all = np.empty((0,), dtype=float)
                 if self.requested['hpks'][key_pks]: hpks_all = np.empty((0,), dtype=float)
-                for j, (start, amp) in enumerate(zip(starts, amps)):                    
+                for j, (start, amp) in enumerate(zip(starts, amps)):    
+                    amp = amp.astype('float')
                     if fex_status>0:
                         print('FEX saturated')
-                    #     amp = np.unwrap(amp, period=32768)
-                    amp = amp.astype('float')
+                    #     amp = np.unwrap(amp, period=32768)                    
                     ts = (start + np.arange(len(amp)))*0.1682692307692308
                     
                     tpks = self.finder[key_pks](amp, ts)   
