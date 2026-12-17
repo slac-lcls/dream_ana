@@ -601,7 +601,8 @@ func:
 | "Variable not found" | Check format `detector:variable`, verify spelling |
 | Empty histogram | Check `arange` covers data range, verify gate conditions |
 | MPI errors | Ensure CONFIGDIR accessible on all nodes |
-
+| Slow analysis | Reduce count rate if it is too high for coincidence measurement or there are pileups |
+| YAML config errors | Check indentations, which should be consistently applied from the top row to bottom. |
 </details>
 
 ---
