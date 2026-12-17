@@ -597,11 +597,11 @@ func:
 | Issue | Solution |
 |-------|----------|
 | "Unknown plot type" | Check `type:` is valid: `multiline`, `hist1d`, `hist2d`, `rollavg`, etc. |
-| Plot not appearing | Verify variable names, check YAML syntax, try `nacc: 1` |
-| "Variable not found" | Check format `detector:variable`, verify spelling |
-| Empty histogram | Check `arange` covers data range, verify gate conditions |
-| MPI errors | Ensure CONFIGDIR accessible on all nodes |
-| Slow analysis | Reduce count rate if it is too high for coincidence measurement or there are pileups |
+| Plot not appearing | Verify variable names, check YAML syntax, try `nacc: 1`. |
+| "Variable not found" | Check format `detector:variable`, verify spelling. |
+| Empty histogram | Check `arange` covers data range, verify gate conditions. |
+| MPI errors | Ensure CONFIGDIR accessible on all nodes. |
+| Slow analysis | Reduce count rate if it is too high for coincidence measurement or there are pileups. |
 | YAML config errors | Check indentations, which should be consistently applied from the top row to bottom. |
 </details>
 
